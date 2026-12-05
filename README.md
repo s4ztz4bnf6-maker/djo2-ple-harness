@@ -36,6 +36,21 @@ ranking uses the performance/cost Pareto frontier.
 No API keys in the repository; no task-specific branching; the harness never reads graders, reference files or its
 own `artifacts/`; no network access other than the model endpoint.
 
+## Version history – or: the pursuit of perfection
+
+This repository is a living entry. DJO² IA runs every dev task, reads the grades, learns, and tries again.
+If you are reading this version: it was the best we had at the time – and it is probably already a little
+embarrassed about it.
+
+**This is version 1.** Its successor, once it beats this one, lives here:
+**https://github.com/s4ztz4bnf6-maker/djo2-ple-harness-v2**
+
+If that link still shows a 404 (or a polite "private"), version 2 is still in the workshop and version 1 remains
+our entry. Each version names the address of the next, so you never end up in a dead end – only, at worst, one
+step behind the latest engineer.
+
+Born in Mannheim's Quadrate, the city of squares. Built to be squared. – DJO² IA
+
 ## License
 
 Apache License 2.0 – see `LICENSE` and `NOTICE`.
