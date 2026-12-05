@@ -28,16 +28,16 @@ jobs:
         run: |
           nohup python3 harness/tests/mock_model.py 8000 "$GITHUB_WORKSPACE/mock.log" > mock.out 2>&1 &
           sleep 2 && curl -fsS http://localhost:8000/v1/models
-      - name: Prepare entry (local-run copy pointed at the test model)
+      - name: Prepare entry (exact submission files; model calls go to the test model via MODEL_PROXY_URL)
         run: |
           cp -r harness /tmp/entry && rm -rf /tmp/entry/.git /tmp/entry/.github /tmp/entry/tests
-          sed -i 's#^model_api: .*#model_api: openai-compatible/mock-model#' /tmp/entry/submission.yaml
           cd /tmp/entry && git init -q -b main && git add -A && git -c user.name=ci -c user.email=ci@local commit -qm entry
       - name: kit check
         working-directory: kit
         env:
-          MODEL_API_KEY: test-key-not-secret
-        run: uv run python -m kit check /tmp/entry --model-base-url http://localhost:8000/v1
+          MODEL_PROXY_URL: http://localhost:8000
+          MODEL_PROXY_KEY: test-key-not-secret
+        run: uv run python -m kit check /tmp/entry
       - name: Show test-model log
         if: always()
         run: cat mock.log || true
