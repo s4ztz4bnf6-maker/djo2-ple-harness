@@ -3,7 +3,8 @@
 from free gpt-oss-120b endpoints, for local dev-set runs only. The official evaluation uses Google's own proxy.
 
 Always included: OVH AI Endpoints anonymous access (no key). Optional, if the secret is set:
-NVIDIA_API_KEY, GROQ_API_KEY, CEREBRAS_API_KEY, OPENROUTER_API_KEY (free :free model only).
+NVIDIA_API_KEY, GROQ_API_KEY, CEREBRAS_API_KEY.
+No upstream that may train on prompts (dataset terms: no training, fine-tuning or distillation).
 Judge aliases (`claude-opus-5-5-judge`, `gpt-oss-120b-judge`) go to the same model: local dev scores are an
 approximation; the leaderboard regrades every artifact with its own judge.
 """
@@ -14,7 +15,6 @@ UPSTREAMS = [  # (env var for key or None, litellm model, api_base)
     ("NVIDIA_API_KEY", "openai/openai/gpt-oss-120b", "https://integrate.api.nvidia.com/v1"),
     ("GROQ_API_KEY", "openai/openai/gpt-oss-120b", "https://api.groq.com/openai/v1"),
     ("CEREBRAS_API_KEY", "openai/gpt-oss-120b", "https://api.cerebras.ai/v1"),
-    ("OPENROUTER_API_KEY", "openai/openai/gpt-oss-120b:free", "https://openrouter.ai/api/v1"),
 ]
 NAMES = ["gpt-oss-120b", "gpt-oss-120b-judge", "claude-opus-5-5-judge"]
 
