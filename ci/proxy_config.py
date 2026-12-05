@@ -10,7 +10,7 @@ approximation; the leaderboard regrades every artifact with its own judge.
 import json, os, sys
 
 UPSTREAMS = [  # (env var for key or None, litellm model, api_base)
-    (None, "openai/gpt-oss-120b", "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1"),
+    (None, "openai/gpt-oss-120b", "http://127.0.0.1:4100/v1"),  # ci/noauth_shim.py -> OVH anonymous
     ("NVIDIA_API_KEY", "openai/openai/gpt-oss-120b", "https://integrate.api.nvidia.com/v1"),
     ("GROQ_API_KEY", "openai/openai/gpt-oss-120b", "https://api.groq.com/openai/v1"),
     ("CEREBRAS_API_KEY", "openai/gpt-oss-120b", "https://api.cerebras.ai/v1"),
@@ -41,7 +41,7 @@ def main(path):
   }
   with open(path, "w") as f:
     json.dump(cfg, f, indent=1)  # JSON is valid YAML
-  print(f"{len(deps)} upstream(s): " + ", ".join(p["api_base"].split("/")[2] for p in deps))
+  print(f"{len(deps)} upstream(s): " + ", ".join(("ovh-anonymous" if "4100" in p["api_base"] else p["api_base"].split("/")[2]) for p in deps))
 
 
 if __name__ == "__main__":
